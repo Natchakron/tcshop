@@ -28,7 +28,7 @@ export default async function AdminDashboard() {
     redirect("/"); // ถ้าไม่ได้ล็อกอิน หรือไม่ใช่แอดมิน ให้เตะกลับหน้าแรกทันที
   }
 
-  // 1. ดึงข้อมูล Database (แก้จุดที่วงเล็บหายไปให้แล้ว)
+  // 1. ดึงข้อมูล Database
   const accounts = await prisma.gameAccount.findMany({
     orderBy: { createdAt: "desc" },
   });
@@ -59,7 +59,7 @@ export default async function AdminDashboard() {
     { id: 3, name: "Staff_Z", role: "Support", status: "away", avatarColor: "bg-yellow-500" },
   ];
 
-  // 🔴 Server Action: สำหรับลบสินค้า (เอา onClick ออกแล้วเพื่อแก้ Error)
+  // 🔴 Server Action: สำหรับลบสินค้า
   async function deleteProduct(formData: FormData) {
     "use server";
     const id = formData.get("id") as string;
@@ -110,12 +110,22 @@ export default async function AdminDashboard() {
             <LayoutDashboard className="w-8 h-8 text-purple-500" />
             ภาพรวมระบบ (Dashboard)
           </h1>
-          <Link 
-            href="/admin/add" 
-            className="bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white px-6 py-3 rounded-xl font-bold shadow-[0_0_20px_rgba(168,85,247,0.4)] transition-all flex items-center gap-2"
-          >
-            <PackagePlus className="w-5 h-5" /> เพิ่มสินค้าใหม่
-          </Link>
+          
+          {/* 🟢 กลุ่มปุ่ม Action (เพิ่มปุ่มจัดการแอดมินตรงนี้) */}
+          <div className="flex items-center gap-3">
+            <Link 
+              href="/admin/users" 
+              className="bg-[#1A1625] hover:bg-blue-500/20 border border-gray-700 hover:border-blue-500/50 text-blue-400 px-5 py-3 rounded-xl font-bold transition-all flex items-center gap-2"
+            >
+              <Users className="w-5 h-5" /> จัดการแอดมิน
+            </Link>
+            <Link 
+              href="/admin/add" 
+              className="bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white px-5 py-3 rounded-xl font-bold shadow-[0_0_20px_rgba(168,85,247,0.4)] transition-all flex items-center gap-2"
+            >
+              <PackagePlus className="w-5 h-5" /> เพิ่มสินค้าใหม่
+            </Link>
+          </div>
         </div>
 
         {/* 🔴 โซนที่ 1: กล่องสถิติยอดขายและสต็อก (Stat Cards) */}
