@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ตารางเก็บข้อมูลสินค้า (ไอดีเกม)
+model GameAccount {
+  id          String   @id @default(cuid())
+  gameName    String   // ชื่อเกม เช่น RoV, Valorant, Free Fire
+  title       String   // หัวข้อที่โพสต์ขาย เช่น "ไอดีแร็งค์สูง สกินแรร์"
+  description String?  // รายละเอียดเพิ่มเติม (ใส่หรือไม่ใส่ก็ได้)
+  price       Float    // ราคา
+  
+  // ข้อมูลที่จะส่งให้ลูกค้าตอนที่เขาจ่ายเงินเสร็จ
+  username    String   // ไอดีที่ใช้ล็อกอินเกม
+  password    String   // รหัสผ่านเกม
+  
+  imageUrl    String?  // ลิงก์รูปภาพปก
+  isSold      Boolean  @default(false) // สถานะว่าขายไปหรือยัง (เริ่มต้นคือ false = ยังไม่ขาย)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ตารางเก็บข้อมูลผู้ใช้งาน (ลูกค้า & แอดมิน)
+model User {
+  id        String   @id @default(cuid())
+  name      String   // ชื่อแสดงผล
+  email     String   @unique // อีเมล (ห้ามซ้ำ)
+  password  String   // รหัสผ่าน (ที่เข้ารหัสแล้ว)
+  role      String   @default("user") // ตำแหน่ง: "user" หรือ "admin"
+  balance   Float    @default(0)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ตารางเก็บประวัติการเติมเงิน (ป้องกันการใช้สลิปซ้ำ)
+model TopupHistory {
+  id        String   @id @default(cuid())
+  userId    String   // ไอดีของลูกค้าที่เติมเงิน
+  amount    Float    // จำนวนเงินที่เติม
+  slipRef   String   @unique // รหัสอ้างอิงสลิป (TransRef) ห้ามซ้ำเด็ดขาด!
+  createdAt DateTime @default(now())
+}
