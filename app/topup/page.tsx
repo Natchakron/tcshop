@@ -141,13 +141,13 @@ export default async function TopupPage({
             {/* 🟢 กล่อง QR Code (คุณสามารถเอารูป QR Code ของคุณมาใส่แทน DIV นี้ได้เลย) */}
             <div className="w-48 h-48 bg-white p-2 rounded-2xl mb-6 shadow-[0_0_30px_rgba(217,70,239,0.2)] flex items-center justify-center">
                {/* 🔽 เปลี่ยน <img src="ลิงก์รูป_QR_พร้อมเพย์_คุณ" /> ตรงนี้นะครับ */}
-               <img src="https://img5.pic.in.th/file/secure-sv1/605855459_2042002679977112_191876752802189885_n.jpg" alt="PromptPay QR" className="w-full h-full object-contain" />
+               <img src="https://img2.pic.in.th/c85177be-377e-4728-8312-e744f358d787.jpg" alt="PromptPay QR" className="w-full h-full object-contain" />
             </div>
 
             <div className="bg-[#1A1625] w-full p-4 rounded-xl border border-gray-700">
-              <p className="text-gray-400 text-xs mb-1">ชื่อบัญชีรับเงิน</p>
-              <p className="text-white font-bold text-lg">นาย ณัฐชกรณ์ ทองเต็ม (ธนาคารกสิกรไทย)</p>
-              <p className="text-fuchsia-400 font-mono mt-1">140-879-8066</p>
+              <p className="text-gray-400 text-xs mb-1">ลําพู อําไพโชติ</p>
+              <p className="text-white font-bold text-lg">ทรูมันนี่</p>
+              <p className="text-fuchsia-400 font-mono mt-1">0871277497</p>
             </div>
           </div>
 
